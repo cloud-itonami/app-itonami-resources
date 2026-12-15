@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-resources
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiresourceregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-resources")
+  (:iri-base "https://itonami.cloud/ns/itonami-resource-registry#")
+
+  (class :itonami-resource-registry/CrawledPage
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-resource-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-resource-registry/entityId)
+    (:required [:itonami-resource-registry/entityId :itonami-resource-registry/sourceUrl :itonami-resource-registry/harvestedAt :itonami-resource-registry/contentHash :itonami-resource-registry/isPublished :itonami-resource-registry/wordCount])
+    (:invariant "A CrawlJob must have startedAt set before completedAt; pagesHarvested >= 0; status transitions only pending→running→(completed|failed).")
+    (:meaning "Ensures that every CrawlJob is bound to at least one CrawlSite and that harvested pages are never orphaned."))
+
+  (class :itonami-resource-registry/CrawlSite
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-resource-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-resource-registry/entityId)
+    (:required [:itonami-resource-registry/entityId :itonami-resource-registry/domainName :itonami-resource-registry/crawlDepth :itonami-resource-registry/isActive :itonami-resource-registry/lastCrawledAt :itonami-resource-registry/robotsPolicy])
+    (:invariant "jurisdictionCode must match a registered LegalJurisdiction; version follows semver; ruleCount equals the count of unique rule identifiers wi")
+    (:meaning "Guarantees that compliance bundles are versioned, jurisdiction-scoped, and never contain duplicate rule identifiers."))
+
+  (class :itonami-resource-registry/CrawlJob
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-resource-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-resource-registry/entityId)
+    (:required [:itonami-resource-registry/entityId :itonami-resource-registry/startedAt :itonami-resource-registry/completedAt :itonami-resource-registry/pagesHarvested :itonami-resource-registry/status :itonami-resource-registry/errorCount])
+    (:invariant "isPublished may only be set to true after harvestedAt is set and contentHash is non-empty; once published, sourceUrl must remain immutable.")
+    (:meaning "Controls the lifecycle of a CrawledPage from harvest to public availability."))
+
+  (class :itonami-resource-registry/ComplianceBundle
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-resource-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-resource-registry/entityId)
+    (:required [:itonami-resource-registry/entityId :itonami-resource-registry/jurisdictionCode :itonami-resource-registry/topicLabel :itonami-resource-registry/version :itonami-resource-registry/ruleCount :itonami-resource-registry/publishedAt])
+    (:invariant "maturityLevel transitions only alpha→beta→production; releaseDate must be set when maturityLevel reaches production.")
+    (:meaning "Manages the maturity progression of cybersecurity products from alpha through production."))
+
+  (class :itonami-resource-registry/CybersecurityProduct
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-resource-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-resource-registry/entityId)
+    (:required [:itonami-resource-registry/entityId :itonami-resource-registry/productName :itonami-resource-registry/vendorName :itonami-resource-registry/isPlatformExpansion :itonami-resource-registry/releaseDate :itonami-resource-registry/maturityLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A security product or platform capability tracked under content/cybersecurity/products/."))
+
+  (class :itonami-resource-registry/LegalJurisdiction
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-resource-registry/DomainGovernedArtifact])
+    (:primary-key :itonami-resource-registry/entityId)
+    (:required [:itonami-resource-registry/entityId :itonami-resource-registry/jurisdictionCode :itonami-resource-registry/jurisdictionName :itonami-resource-registry/lawCount :itonami-resource-registry/hasCaseLaw :itonami-resource-registry/lastSyncedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A legal jurisdiction directory entry under content/legal/ with associated laws and data sources."))
+
+  (relation :itonami-resource-registry/siteContainsPage
+    (:from :itonami-resource-registry/CrawlSite)
+    (:to :itonami-resource-registry/CrawledPage)
+    (:foreign-key :itonami-resource-registry/entityId))
+
+  (relation :itonami-resource-registry/jobHarvestedPage
+    (:from :itonami-resource-registry/CrawlJob)
+    (:to :itonami-resource-registry/CrawledPage)
+    (:foreign-key :itonami-resource-registry/entityId))
+
+  (relation :itonami-resource-registry/jurisdictionHostsBundle
+    (:from :itonami-resource-registry/LegalJurisdiction)
+    (:to :itonami-resource-registry/ComplianceBundle)
+    (:foreign-key :itonami-resource-registry/entityId))
+
+  (relation :itonami-resource-registry/productBelongsToVendor
+    (:from :itonami-resource-registry/CybersecurityProduct)
+    (:to :itonami-resource-registry/CrawlSite)
+    (:foreign-key :itonami-resource-registry/entityId))
+
+  (relation :itonami-resource-registry/bundleReferencesJurisdiction
+    (:from :itonami-resource-registry/ComplianceBundle)
+    (:to :itonami-resource-registry/LegalJurisdiction)
+    (:foreign-key :itonami-resource-registry/entityId))
+
+  (action :itonami-resource-registry/promote-page-to-public
+    (:target :itonami-resource-registry/CrawledPage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a crawled page as published and triggers sync to the public resources endpoint at resources.itonami.cloud."))
+
+  (action :itonami-resource-registry/queue-site-for-crawl
+    (:target :itonami-resource-registry/CrawlSite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a crawl site and enqueues it for the next scheduled crawl job execution."))
+
+  (action :itonami-resource-registry/finalize-crawl-job
+    (:target :itonami-resource-registry/CrawlJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Closes a running crawl job, records the completion timestamp, and tallies final harvest statistics."))
+
+  (action :itonami-resource-registry/publish-compliance-bundle
+    (:target :itonami-resource-registry/ComplianceBundle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new or updated compliance bundle version to the legal data distribution."))
+
+  (action :itonami-resource-registry/register-cybersecurity-product
+    (:target :itonami-resource-registry/CybersecurityProduct)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new cybersecurity product entry with initial maturity level and vendor association."))
+
+)
