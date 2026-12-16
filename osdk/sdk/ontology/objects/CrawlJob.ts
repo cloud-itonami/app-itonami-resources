@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CrawledPage } from './CrawledPage.js';
+import type { CrawlSite } from './CrawlSite.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +20,36 @@ import type {
 
 export namespace CrawlJob {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'errorCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'pagesHarvested'
+    | 'jobName'
+    | 'ontologyVerificationState'
+    | 'pagesCollected'
+    | 'repositoryAnchorId'
     | 'startedAt'
-    | 'status'
+    | 'successRate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly harvestedPages: CrawledPage.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly producedPages: CrawledPage.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly targetSites: CrawlSite.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +77,6 @@ export namespace CrawlJob {
     /**
      *   property status: active
      *
-     *   display name: 'ErrorCount'
-     */
-    readonly errorCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,9 +89,27 @@ export namespace CrawlJob {
     /**
      *   property status: active
      *
-     *   display name: 'PagesHarvested'
+     *   display name: 'JobName'
      */
-    readonly pagesHarvested: $PropType['integer'] | undefined;
+    readonly jobName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PagesCollected'
+     */
+    readonly pagesCollected: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +119,9 @@ export namespace CrawlJob {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SuccessRate'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly successRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +164,7 @@ export interface CrawlJob extends $ObjectTypeDefinition {
     strictProps: CrawlJob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CrawlJob';
-    description: 'A single execution of the crawl pipeline, stored as a JSON-LD file under content/crawl/job/.';
+    description: 'A scheduled or ad-hoc crawl execution targeting one or more sites, producing page-level resource entities.';
     displayName: 'Crawl Job';
     icon: {
       type: 'blueprint';
@@ -146,18 +173,27 @@ export interface CrawlJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      harvestedPages: $ObjectMetadata.Link<CrawledPage, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      producedPages: $ObjectMetadata.Link<CrawledPage, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      targetSites: $ObjectMetadata.Link<CrawlSite, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +221,6 @@ export interface CrawlJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ErrorCount'
-       */
-      errorCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,9 +233,27 @@ export interface CrawlJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PagesHarvested'
+       *   display name: 'JobName'
        */
-      pagesHarvested: $PropertyDef<'integer', 'nullable', 'single'>;
+      jobName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PagesCollected'
+       */
+      pagesCollected: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +263,9 @@ export interface CrawlJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SuccessRate'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      successRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

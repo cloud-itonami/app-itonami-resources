@@ -1,9 +1,9 @@
 export {
-  finalizeCrawlJob,
-  promotePageToPublic,
-  publishComplianceBundle,
-  queueSiteForCrawl,
-  registerCybersecurityProduct,
+  activateComplianceBundle,
+  deactivateCrawlSite,
+  initiateCrawlJob,
+  publishCrawledPage,
+  recordSecurityAssessment,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -16,7 +16,9 @@ export {
   CrawlJob,
   CrawlSite,
   CybersecurityProduct,
-  LegalJurisdiction,
+  RepositoryAnchor,
+  LegalRule,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

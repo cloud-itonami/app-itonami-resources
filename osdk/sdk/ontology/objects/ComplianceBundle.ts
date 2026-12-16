@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LegalJurisdiction } from './LegalJurisdiction.js';
+import type { CrawlSite } from './CrawlSite.js';
+import type { LegalRule } from './LegalRule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,52 @@ import type {
 
 export namespace ComplianceBundle {
   export type PropertyKeys =
+    | 'bundleName'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectiveFrom'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isEnforced'
     | 'jurisdictionCode'
-    | 'publishedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ruleCount'
-    | 'topicLabel'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly jurisdiction: $SingleLinkAccessor<LegalJurisdiction>;
-    readonly referencedJurisdictions: LegalJurisdiction.ObjectSet;
+    readonly containedRules: LegalRule.ObjectSet;
+    readonly governedSites: $SingleLinkAccessor<CrawlSite>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'BundleName'
+     */
+    readonly bundleName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectiveFrom'
+     */
+    readonly effectiveFrom: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +91,33 @@ export namespace ComplianceBundle {
     /**
      *   property status: active
      *
+     *   display name: 'IsEnforced'
+     */
+    readonly isEnforced: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'JurisdictionCode'
      */
     readonly jurisdictionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RuleCount'
      */
     readonly ruleCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TopicLabel'
-     */
-    readonly topicLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,12 +130,6 @@ export namespace ComplianceBundle {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -138,7 +160,7 @@ export interface ComplianceBundle extends $ObjectTypeDefinition {
     strictProps: ComplianceBundle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ComplianceBundle';
-    description: 'A curated collection of legal rules and statutes grouped by jurisdiction and topic, stored under content/legal/compliance-bundles/.';
+    description: 'A curated set of legal rules and jurisdictional constraints stored under content/legal/compliance-bundles/.';
     displayName: 'Compliance Bundle';
     icon: {
       type: 'blueprint';
@@ -147,14 +169,14 @@ export interface ComplianceBundle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jurisdiction: $ObjectMetadata.Link<LegalJurisdiction, false>;
-      referencedJurisdictions: $ObjectMetadata.Link<LegalJurisdiction, true>;
+      containedRules: $ObjectMetadata.Link<LegalRule, true>;
+      governedSites: $ObjectMetadata.Link<CrawlSite, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,9 +185,27 @@ export interface ComplianceBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'BundleName'
+       */
+      bundleName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectiveFrom'
+       */
+      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,27 +233,33 @@ export interface ComplianceBundle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsEnforced'
+       */
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'JurisdictionCode'
        */
       jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RuleCount'
        */
       ruleCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TopicLabel'
-       */
-      topicLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,12 +272,6 @@ export interface ComplianceBundle extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ComplianceBundle';
     status: 'ACTIVE';

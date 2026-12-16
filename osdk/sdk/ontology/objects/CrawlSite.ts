@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrawledPage } from './CrawledPage.js';
-import type { CybersecurityProduct } from './CybersecurityProduct.js';
+import type { CrawlJob } from './CrawlJob.js';
+import type { ComplianceBundle } from './ComplianceBundle.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +18,8 @@ import type {
 
 export namespace CrawlSite {
   export type PropertyKeys =
-    | 'crawlDepth'
+    | 'canonicalTargetId'
+    | 'crawlDelayMs'
     | 'createdAt'
     | 'domainName'
     | 'egressPermitted'
@@ -27,22 +28,30 @@ export namespace CrawlSite {
     | 'governanceStatus'
     | 'isActive'
     | 'lastCrawledAt'
-    | 'robotsPolicy'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'robotsTxtPath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pages: CrawledPage.ObjectSet;
-    readonly product: $SingleLinkAccessor<CybersecurityProduct>;
+    readonly governingBundles: ComplianceBundle.ObjectSet;
+    readonly targetingJobs: $SingleLinkAccessor<CrawlJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CrawlDepth'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly crawlDepth: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrawlDelayMs'
+     */
+    readonly crawlDelayMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +103,21 @@ export namespace CrawlSite {
     /**
      *   property status: active
      *
-     *   display name: 'RobotsPolicy'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly robotsPolicy: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RobotsTxtPath'
+     */
+    readonly robotsTxtPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface CrawlSite extends $ObjectTypeDefinition {
     strictProps: CrawlSite.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CrawlSite';
-    description: 'A target website registered for crawling, represented by a JSON-LD file under content/crawl/site/.';
+    description: 'A target website registered for crawling, represented as a JSON-LD entity under content/crawl/site/.';
     displayName: 'Crawl Site';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface CrawlSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pages: $ObjectMetadata.Link<CrawledPage, true>;
-      product: $ObjectMetadata.Link<CybersecurityProduct, false>;
+      governingBundles: $ObjectMetadata.Link<ComplianceBundle, true>;
+      targetingJobs: $ObjectMetadata.Link<CrawlJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,15 @@ export interface CrawlSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrawlDepth'
+       *   display name: 'CanonicalTargetId'
        */
-      crawlDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrawlDelayMs'
+       */
+      crawlDelayMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +245,21 @@ export interface CrawlSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RobotsPolicy'
+       *   display name: 'OntologyVerificationState'
        */
-      robotsPolicy: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RobotsTxtPath'
+       */
+      robotsTxtPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

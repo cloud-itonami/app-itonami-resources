@@ -8,9 +8,15 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace finalizeCrawlJob {
+export namespace initiateCrawlJob {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -35,12 +41,6 @@ export namespace finalizeCrawlJob {
       nullable: false;
       type: 'string';
     };
-    errorCount: {
-      displayName: 'ErrorCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,11 +53,29 @@ export namespace finalizeCrawlJob {
       nullable: false;
       type: 'string';
     };
-    pagesHarvested: {
-      displayName: 'PagesHarvested';
+    jobName: {
+      displayName: 'JobName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pagesCollected: {
+      displayName: 'PagesCollected';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     startedAt: {
       displayName: 'StartedAt';
@@ -65,11 +83,11 @@ export namespace finalizeCrawlJob {
       nullable: false;
       type: 'timestamp';
     };
-    status: {
-      displayName: 'Status';
+    successRate: {
+      displayName: 'SuccessRate';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace finalizeCrawlJob {
   };
 
   /**
-   * Closes a running crawl job, records the completion timestamp, and tallies final harvest statistics.
+   * Creates a new CrawlJob record targeting specified CrawlSite entities, respecting robots.txt and crawl-delay policies.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -97,17 +117,21 @@ export namespace finalizeCrawlJob {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly errorCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly pagesHarvested: ActionParam.PrimitiveType<'integer'>;
+    readonly jobName: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pagesCollected?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly successRate?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace finalizeCrawlJob {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Closes a running crawl job, records the completion timestamp, and tallies final harvest statistics.
+     * Creates a new CrawlJob record targeting specified CrawlSite entities, respecting robots.txt and crawl-delay policies.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: finalizeCrawlJob.Params,
+      args: initiateCrawlJob.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<finalizeCrawlJob.Params>,
+      args: ReadonlyArray<initiateCrawlJob.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Closes a running crawl job, records the completion timestamp, and tallies final harvest statistics.
+ * Creates a new CrawlJob record targeting specified CrawlSite entities, respecting robots.txt and crawl-delay policies.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} [errorCount]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} pagesHarvested
+ * @param {ActionParam.PrimitiveType<"string">} jobName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [pagesCollected]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"double">} [successRate]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface finalizeCrawlJob extends ActionDefinition<finalizeCrawlJob.Signatures> {
+export interface initiateCrawlJob extends ActionDefinition<initiateCrawlJob.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'finalizeCrawlJob';
-    description: 'Closes a running crawl job, records the completion timestamp, and tallies final harvest statistics.';
-    displayName: 'Finalize Crawl Job';
+    apiName: 'initiateCrawlJob';
+    description: 'Creates a new CrawlJob record targeting specified CrawlSite entities, respecting robots.txt and crawl-delay policies.';
+    displayName: 'Initiate Crawl Job';
     modifiedEntities: {
       CrawlJob: {
         created: true;
         modified: false;
       };
     };
-    parameters: finalizeCrawlJob.ParamsDefinition;
-    rid: 'ri.action.finalize-crawl-job';
+    parameters: initiateCrawlJob.ParamsDefinition;
+    rid: 'ri.action.initiate-crawl-job';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'finalize-crawl-job';
+    unsanitizedApiName: 'initiate-crawl-job';
 
-    signatures: finalizeCrawlJob.Signatures;
+    signatures: initiateCrawlJob.Signatures;
   };
-  apiName: 'finalizeCrawlJob';
+  apiName: 'initiateCrawlJob';
   type: 'action';
-  unsanitizedApiName: 'finalize-crawl-job';
+  unsanitizedApiName: 'initiate-crawl-job';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const finalizeCrawlJob: finalizeCrawlJob = {
-  apiName: 'finalizeCrawlJob',
+export const initiateCrawlJob: initiateCrawlJob = {
+  apiName: 'initiateCrawlJob',
   type: 'action',
-  unsanitizedApiName: 'finalize-crawl-job',
+  unsanitizedApiName: 'initiate-crawl-job',
   osdkMetadata: $osdkMetadata,
 };

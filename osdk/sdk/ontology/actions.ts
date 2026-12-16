@@ -1,5 +1,5 @@
-export { finalizeCrawlJob } from './actions/finalizeCrawlJob.js';
-export { promotePageToPublic } from './actions/promotePageToPublic.js';
-export { publishComplianceBundle } from './actions/publishComplianceBundle.js';
-export { queueSiteForCrawl } from './actions/queueSiteForCrawl.js';
-export { registerCybersecurityProduct } from './actions/registerCybersecurityProduct.js';
+export { activateComplianceBundle } from './actions/activateComplianceBundle.js';
+export { deactivateCrawlSite } from './actions/deactivateCrawlSite.js';
+export { initiateCrawlJob } from './actions/initiateCrawlJob.js';
+export { publishCrawledPage } from './actions/publishCrawledPage.js';
+export { recordSecurityAssessment } from './actions/recordSecurityAssessment.js';
