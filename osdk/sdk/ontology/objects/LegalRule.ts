@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ComplianceBundle } from './ComplianceBundle.js';
+import type { CybersecurityProduct } from './CybersecurityProduct.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +16,48 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LegalJurisdiction {
+export namespace LegalRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectiveDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasCaseLaw'
+    | 'isLandmarkCase'
     | 'jurisdictionCode'
-    | 'jurisdictionName'
-    | 'lastSyncedAt'
-    | 'lawCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'ruleName'
+    | 'sourceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly complianceBundles: ComplianceBundle.ObjectSet;
-    readonly referencingBundle: $SingleLinkAccessor<ComplianceBundle>;
+    readonly assessingProducts: $SingleLinkAccessor<CybersecurityProduct>;
+    readonly containingBundle: $SingleLinkAccessor<ComplianceBundle>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectiveDate'
+     */
+    readonly effectiveDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +85,9 @@ export namespace LegalJurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'HasCaseLaw'
+     *   display name: 'IsLandmarkCase'
      */
-    readonly hasCaseLaw: $PropType['boolean'] | undefined;
+    readonly isLandmarkCase: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +97,27 @@ export namespace LegalJurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LawCount'
+     *   display name: 'RuleName'
      */
-    readonly lawCount: $PropType['integer'] | undefined;
+    readonly ruleName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceUrl'
+     */
+    readonly sourceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,35 +133,35 @@ export namespace LegalJurisdiction {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LegalJurisdiction, LegalJurisdiction.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<LegalRule, LegalRule.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LegalJurisdiction.Props = keyof LegalJurisdiction.Props,
-  > = $Osdk.Instance<LegalJurisdiction, OPTIONS, K>;
+    K extends keyof LegalRule.Props = keyof LegalRule.Props,
+  > = $Osdk.Instance<LegalRule, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LegalJurisdiction.Props = keyof LegalJurisdiction.Props,
+    K extends keyof LegalRule.Props = keyof LegalRule.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LegalJurisdiction extends $ObjectTypeDefinition {
+export interface LegalRule extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LegalJurisdiction';
+  apiName: 'LegalRule';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LegalJurisdiction.ObjectSet;
-    props: LegalJurisdiction.Props;
-    linksType: LegalJurisdiction.Links;
-    strictProps: LegalJurisdiction.StrictProps;
+    objectSet: LegalRule.ObjectSet;
+    props: LegalRule.Props;
+    linksType: LegalRule.Links;
+    strictProps: LegalRule.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'LegalJurisdiction';
-    description: 'A legal jurisdiction directory entry under content/legal/ with associated laws and data sources.';
-    displayName: 'Legal Jurisdiction';
+    apiName: 'LegalRule';
+    description: 'An individual legal statute or regulation stored under content/legal/{country}/laws.jsonld.';
+    displayName: 'Legal Rule';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -147,14 +169,14 @@ export interface LegalJurisdiction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      complianceBundles: $ObjectMetadata.Link<ComplianceBundle, true>;
-      referencingBundle: $ObjectMetadata.Link<ComplianceBundle, false>;
+      assessingProducts: $ObjectMetadata.Link<CybersecurityProduct, false>;
+      containingBundle: $ObjectMetadata.Link<ComplianceBundle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,9 +185,21 @@ export interface LegalJurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectiveDate'
+       */
+      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +227,9 @@ export interface LegalJurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasCaseLaw'
+       *   display name: 'IsLandmarkCase'
        */
-      hasCaseLaw: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLandmarkCase: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,21 +239,27 @@ export interface LegalJurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionName'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LawCount'
+       *   display name: 'RuleName'
        */
-      lawCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceUrl'
+       */
+      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +273,7 @@ export interface LegalJurisdiction extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LegalJurisdiction';
+    rid: 'ri.LegalRule';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -241,13 +281,13 @@ export interface LegalJurisdiction extends $ObjectTypeDefinition {
   };
 }
 
-export const LegalJurisdiction = {
+export const LegalRule = {
   type: 'object',
-  apiName: 'LegalJurisdiction',
+  apiName: 'LegalRule',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LegalJurisdiction',
+    rid: 'ri.LegalRule',
   },
-} satisfies LegalJurisdiction & { internalDoNotUseMetadata: { rid: string } } as LegalJurisdiction;
+} satisfies LegalRule & { internalDoNotUseMetadata: { rid: string } } as LegalRule;

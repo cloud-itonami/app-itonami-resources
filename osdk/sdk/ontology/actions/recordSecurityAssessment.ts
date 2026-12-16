@@ -8,13 +8,13 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace promotePageToPublic {
+export namespace recordSecurityAssessment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentHash: {
-      displayName: 'ContentHash';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,23 +47,41 @@ export namespace promotePageToPublic {
       nullable: false;
       type: 'string';
     };
-    harvestedAt: {
-      displayName: 'HarvestedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    isPublished: {
-      displayName: 'IsPublished';
+    isPlatformExpansion: {
+      displayName: 'IsPlatformExpansion';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    sourceUrl: {
-      displayName: 'SourceUrl';
+    lastAssessedAt: {
+      displayName: 'LastAssessedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    productName: {
+      displayName: 'ProductName';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    riskScore: {
+      displayName: 'RiskScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,19 +95,19 @@ export namespace promotePageToPublic {
       nullable: false;
       type: 'string';
     };
-    wordCount: {
-      displayName: 'WordCount';
+    vendorEntityId: {
+      displayName: 'VendorEntityId';
       multiplicity: false;
-      nullable: true;
-      type: 'integer';
+      nullable: false;
+      type: 'string';
     };
   };
 
   /**
-   * Marks a crawled page as published and triggers sync to the public resources endpoint at resources.itonami.cloud.
+   * Updates riskScore and lastAssessedAt on a CybersecurityProduct based on the latest threat intelligence feed.
    */
   export interface Params {
-    readonly contentHash: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,84 +119,93 @@ export namespace promotePageToPublic {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly harvestedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isPlatformExpansion?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastAssessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly productName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly riskScore: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly wordCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly vendorEntityId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a crawled page as published and triggers sync to the public resources endpoint at resources.itonami.cloud.
+     * Updates riskScore and lastAssessedAt on a CybersecurityProduct based on the latest threat intelligence feed.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: promotePageToPublic.Params,
+      args: recordSecurityAssessment.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<promotePageToPublic.Params>,
+      args: ReadonlyArray<recordSecurityAssessment.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks a crawled page as published and triggers sync to the public resources endpoint at resources.itonami.cloud.
+ * Updates riskScore and lastAssessedAt on a CybersecurityProduct based on the latest threat intelligence feed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} harvestedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} sourceUrl
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPlatformExpansion]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAssessedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} productName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} riskScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [wordCount]
+ * @param {ActionParam.PrimitiveType<"string">} vendorEntityId
  */
-export interface promotePageToPublic extends ActionDefinition<promotePageToPublic.Signatures> {
+export interface recordSecurityAssessment extends ActionDefinition<recordSecurityAssessment.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'promotePageToPublic';
-    description: 'Marks a crawled page as published and triggers sync to the public resources endpoint at resources.itonami.cloud.';
-    displayName: 'Promote Page to Public';
+    apiName: 'recordSecurityAssessment';
+    description: 'Updates riskScore and lastAssessedAt on a CybersecurityProduct based on the latest threat intelligence feed.';
+    displayName: 'Record Security Assessment';
     modifiedEntities: {
-      CrawledPage: {
+      CybersecurityProduct: {
         created: true;
         modified: false;
       };
     };
-    parameters: promotePageToPublic.ParamsDefinition;
-    rid: 'ri.action.promote-page-to-public';
+    parameters: recordSecurityAssessment.ParamsDefinition;
+    rid: 'ri.action.record-security-assessment';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'promote-page-to-public';
+    unsanitizedApiName: 'record-security-assessment';
 
-    signatures: promotePageToPublic.Signatures;
+    signatures: recordSecurityAssessment.Signatures;
   };
-  apiName: 'promotePageToPublic';
+  apiName: 'recordSecurityAssessment';
   type: 'action';
-  unsanitizedApiName: 'promote-page-to-public';
+  unsanitizedApiName: 'record-security-assessment';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const promotePageToPublic: promotePageToPublic = {
-  apiName: 'promotePageToPublic',
+export const recordSecurityAssessment: recordSecurityAssessment = {
+  apiName: 'recordSecurityAssessment',
   type: 'action',
-  unsanitizedApiName: 'promote-page-to-public',
+  unsanitizedApiName: 'record-security-assessment',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrawlSite } from './CrawlSite.js';
+import type { LegalRule } from './LegalRule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace CybersecurityProduct {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPlatformExpansion'
-    | 'maturityLevel'
+    | 'lastAssessedAt'
+    | 'ontologyVerificationState'
     | 'productName'
-    | 'releaseDate'
+    | 'repositoryAnchorId'
+    | 'riskScore'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vendorName';
+    | 'vendorEntityId';
 
   export interface Links {
-    readonly sourceSites: CrawlSite.ObjectSet;
+    readonly assessedRules: LegalRule.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +83,15 @@ export namespace CybersecurityProduct {
     /**
      *   property status: active
      *
-     *   display name: 'MaturityLevel'
+     *   display name: 'LastAssessedAt'
      */
-    readonly maturityLevel: $PropType['string'] | undefined;
+    readonly lastAssessedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +101,15 @@ export namespace CybersecurityProduct {
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly releaseDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +125,9 @@ export namespace CybersecurityProduct {
     /**
      *   property status: active
      *
-     *   display name: 'VendorName'
+     *   display name: 'VendorEntityId'
      */
-    readonly vendorName: $PropType['string'] | undefined;
+    readonly vendorEntityId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface CybersecurityProduct extends $ObjectTypeDefinition {
     strictProps: CybersecurityProduct.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CybersecurityProduct';
-    description: 'A security product or platform capability tracked under content/cybersecurity/products/.';
+    description: 'A security or intelligence product entity stored under content/cybersecurity/products/.';
     displayName: 'Cybersecurity Product';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface CybersecurityProduct extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceSites: $ObjectMetadata.Link<CrawlSite, true>;
+      assessedRules: $ObjectMetadata.Link<LegalRule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,15 @@ export interface CybersecurityProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaturityLevel'
+       *   display name: 'LastAssessedAt'
        */
-      maturityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +242,15 @@ export interface CybersecurityProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      releaseDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +266,9 @@ export interface CybersecurityProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VendorName'
+       *   display name: 'VendorEntityId'
        */
-      vendorName: $PropertyDef<'string', 'nullable', 'single'>;
+      vendorEntityId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CybersecurityProduct';
     status: 'ACTIVE';

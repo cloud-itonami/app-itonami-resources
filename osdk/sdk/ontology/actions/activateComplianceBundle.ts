@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerCybersecurityProduct {
+export namespace activateComplianceBundle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    bundleName: {
+      displayName: 'BundleName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    effectiveFrom: {
+      displayName: 'EffectiveFrom';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,29 +59,35 @@ export namespace registerCybersecurityProduct {
       nullable: false;
       type: 'string';
     };
-    isPlatformExpansion: {
-      displayName: 'IsPlatformExpansion';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    maturityLevel: {
-      displayName: 'MaturityLevel';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    productName: {
-      displayName: 'ProductName';
+    jurisdictionCode: {
+      displayName: 'JurisdictionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    releaseDate: {
-      displayName: 'ReleaseDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ruleCount: {
+      displayName: 'RuleCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,19 +101,19 @@ export namespace registerCybersecurityProduct {
       nullable: false;
       type: 'string';
     };
-    vendorName: {
-      displayName: 'VendorName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Creates a new cybersecurity product entry with initial maturity level and vendor association.
+   * Sets isEnforced=true on a ComplianceBundle, triggering re-evaluation of all linked CrawlSites against contained LegalRules.
    */
   export interface Params {
+    readonly bundleName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly effectiveFrom?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,86 +123,89 @@ export namespace registerCybersecurityProduct {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPlatformExpansion: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnforced?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly maturityLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly productName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly releaseDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ruleCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vendorName: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new cybersecurity product entry with initial maturity level and vendor association.
+     * Sets isEnforced=true on a ComplianceBundle, triggering re-evaluation of all linked CrawlSites against contained LegalRules.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerCybersecurityProduct.Params,
+      args: activateComplianceBundle.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerCybersecurityProduct.Params>,
+      args: ReadonlyArray<activateComplianceBundle.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new cybersecurity product entry with initial maturity level and vendor association.
+ * Sets isEnforced=true on a ComplianceBundle, triggering re-evaluation of all linked CrawlSites against contained LegalRules.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} bundleName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveFrom]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPlatformExpansion
- * @param {ActionParam.PrimitiveType<"string">} [maturityLevel]
- * @param {ActionParam.PrimitiveType<"string">} productName
- * @param {ActionParam.PrimitiveType<"timestamp">} [releaseDate]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEnforced]
+ * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} ruleCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} vendorName
  */
-export interface registerCybersecurityProduct extends ActionDefinition<registerCybersecurityProduct.Signatures> {
+export interface activateComplianceBundle extends ActionDefinition<activateComplianceBundle.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerCybersecurityProduct';
-    description: 'Creates a new cybersecurity product entry with initial maturity level and vendor association.';
-    displayName: 'Register Cybersecurity Product';
+    apiName: 'activateComplianceBundle';
+    description: 'Sets isEnforced=true on a ComplianceBundle, triggering re-evaluation of all linked CrawlSites against contained LegalRules.';
+    displayName: 'Activate Compliance Bundle';
     modifiedEntities: {
-      CybersecurityProduct: {
+      ComplianceBundle: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerCybersecurityProduct.ParamsDefinition;
-    rid: 'ri.action.register-cybersecurity-product';
+    parameters: activateComplianceBundle.ParamsDefinition;
+    rid: 'ri.action.activate-compliance-bundle';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-cybersecurity-product';
+    unsanitizedApiName: 'activate-compliance-bundle';
 
-    signatures: registerCybersecurityProduct.Signatures;
+    signatures: activateComplianceBundle.Signatures;
   };
-  apiName: 'registerCybersecurityProduct';
+  apiName: 'activateComplianceBundle';
   type: 'action';
-  unsanitizedApiName: 'register-cybersecurity-product';
+  unsanitizedApiName: 'activate-compliance-bundle';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerCybersecurityProduct: registerCybersecurityProduct = {
-  apiName: 'registerCybersecurityProduct',
+export const activateComplianceBundle: activateComplianceBundle = {
+  apiName: 'activateComplianceBundle',
   type: 'action',
-  unsanitizedApiName: 'register-cybersecurity-product',
+  unsanitizedApiName: 'activate-compliance-bundle',
   osdkMetadata: $osdkMetadata,
 };

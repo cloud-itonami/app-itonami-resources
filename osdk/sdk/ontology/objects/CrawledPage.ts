@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrawlSite } from './CrawlSite.js';
 import type { CrawlJob } from './CrawlJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +17,33 @@ import type {
 
 export namespace CrawledPage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'contentHash'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fetchedAt'
     | 'governanceStatus'
-    | 'harvestedAt'
+    | 'httpStatus'
     | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceUrl'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wordCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly harvestingJob: $SingleLinkAccessor<CrawlJob>;
-    readonly site: $SingleLinkAccessor<CrawlSite>;
+    readonly producingJob: $SingleLinkAccessor<CrawlJob>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +77,39 @@ export namespace CrawledPage {
     /**
      *   property status: active
      *
+     *   display name: 'FetchedAt'
+     */
+    readonly fetchedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HarvestedAt'
+     *   display name: 'HttpStatus'
      */
-    readonly harvestedAt: $PropType['timestamp'] | undefined;
+    readonly httpStatus: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'IsPublished'
      */
     readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +128,6 @@ export namespace CrawledPage {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WordCount'
-     */
-    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +158,7 @@ export interface CrawledPage extends $ObjectTypeDefinition {
     strictProps: CrawledPage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CrawledPage';
-    description: 'A single web page harvested by the crawl pipeline and stored as a JSON-LD entity under content/crawl/page/.';
+    description: 'A single harvested web page stored as a JSON-LD resource entity under content/crawl/page/.';
     displayName: 'Crawled Page';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface CrawledPage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      harvestingJob: $ObjectMetadata.Link<CrawlJob, false>;
-      site: $ObjectMetadata.Link<CrawlSite, false>;
+      producingJob: $ObjectMetadata.Link<CrawlJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,21 +218,39 @@ export interface CrawledPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FetchedAt'
+       */
+      fetchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HarvestedAt'
+       *   display name: 'HttpStatus'
        */
-      harvestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      httpStatus: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'IsPublished'
        */
       isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +269,6 @@ export interface CrawledPage extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WordCount'
-       */
-      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.CrawledPage';
     status: 'ACTIVE';
